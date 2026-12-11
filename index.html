@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Rambu Jalan — Kenali Rambu Lalu Lintas</title>
+<meta name="description" content="Kenali rambu lalu lintas Indonesia sambil berkendara dan berjalan kaki di kota mini 3D. Ada zebra cross, lampu lalu lintas, dan kuis rambu untuk anak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23375a8c'/%3E%3Crect x='14' y='26' width='26' height='18' rx='3' fill='%23ffd166'/%3E%3Crect x='40' y='32' width='12' height='12' rx='3' fill='%23ffffff'/%3E%3Ccircle cx='24' cy='46' r='5' fill='%23222'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%23222'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🪧 Menyiapkan kota rambu…</div>
+
+<button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
+<div id="topbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnHint" class="chip" title="Petunjuk (T)"><span class="e">💡</span></button>
+  <button id="btnOv" class="chip" title="Lihat semua (O)"><span class="e">👁</span></button>
+  <button id="btnMode" class="chip" title="Ganti mode: berkendara / jalan kaki (K)"><span class="e">🚗</span></button>
+  <button id="btnBook" class="chip" title="Buku Rambu (B)"><span class="e">📖</span></button>
+  <button id="btnSiren" class="chip" title="Sirine (L)"><span class="e">🚨</span></button>
+  <button id="btnHorn" class="chip" title="Klakson (H)"><span class="e">📯</span></button>
+  <button id="btnMute" class="chip" title="Suara (M)"><span class="e">🔊</span></button>
+</div>
+<div id="mapbox"><canvas id="mini" width="360" height="360"></canvas><div class="mlab">🗺️ Peta</div></div>
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🪧</span> Rambu Jalan</h1>
+    <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section><h2><i>🎮</i> Cara main</h2>
+      <div class="modes2"><button id="mdDrive" class="pb on"><span class="e">🚗</span><span class="t">Berkendara</span></button><button id="mdWalk" class="pb"><span class="e">🚶</span><span class="t">Jalan kaki</span></button></div>
+    </section>
+    <section><h2><i>📋</i> Misi</h2>
+      <div class="mcard"><span id="mIcon" class="mi">🚗</span><div class="mtx"><b id="mTitle"></b><small id="mDesc"></small></div></div>
+      <button id="btnRetry" class="wide">🔁 Mulai ronde baru</button>
+      <button id="btnNew" class="wide">🔄 Kota baru</button>
+      <button id="btnBook2" class="wide">📖 Buka Buku Rambu</button>
+    </section>
+    <section><h2><i>🚗</i> Kendaraan</h2><div class="modes" id="vlist"></div></section>
+    <section><h2><i>🎨</i> Warna cat</h2><div id="vpaint"></div></section>
+    <section id="featsSec"><h2><i>✨</i> <span id="featsT" style="margin:0;color:inherit;font-weight:700;font-size:inherit">Fitur kendaraan</span></h2><div id="feats" class="pgrid"></div></section>
+    <section><h2><i>🌤️</i> Suasana</h2>
+      <div class="tods">
+        <button data-tod="pagi" class="pb" title="Pagi (1)"><span class="e">🌅</span><span class="t">Pagi</span></button>
+        <button data-tod="siang" class="pb on" title="Siang (2)"><span class="e">☀️</span><span class="t">Siang</span></button>
+        <button data-tod="sore" class="pb" title="Sore (3)"><span class="e">🌇</span><span class="t">Sore</span></button>
+        <button data-tod="malam" class="pb" title="Malam (4)"><span class="e">🌙</span><span class="t">Malam</span></button>
+      </div>
+    </section>
+  </div>
+</aside>
+<div id="hud"><b id="lvl"></b><em id="stars"></em><div id="obj"></div></div>
+<div id="tlight"></div>
+<div id="scard"><img id="scImg" alt=""><div class="sct"><span id="scCat"></span><b id="scName"></b><small id="scMean"></small></div><button id="scSpeak" aria-label="Bacakan">🔊</button></div>
+<div id="goalArrow"><div class="ga"><i>▲</i></div><span id="goalIcon">📦</span></div>
+<div id="toast"></div>
+
+<div id="touchUI">
+  <div class="tl"><button id="tHorn">📯</button></div>
+  <div class="tr"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
+</div>
+<div id="keys">WASD / panah: gerak · K ganti 🚗/🚶 · B buku rambu · T petunjuk · O lihat semua · G menu</div>
+
+<div id="win">
+  <div class="wbox">
+    <div class="big">🎉🏆</div>
+    <h2>Ronde selesai!</h2>
+    <p id="winSub"></p>
+    <div id="winStars"></div><div id="winTime"></div><div id="winBest"></div>
+    <div class="wbtn"><button id="btnNext" class="hero">Main lagi ▸</button><button id="btnAgain">📖 Buka Buku Rambu</button><button id="btnPick2">Ganti kendaraan / mode</button></div>
+  </div>
+</div>
+<div id="qz"><div class="wbox"><img id="qzImg" alt=""><h2 id="qzQ"></h2><p id="qzSub"></p><div id="qzOpts"></div></div></div>
+<div id="book"><div class="wbox bookbox"><div class="bhead"><div><h2>📖 Buku Rambu</h2><p id="bookCnt"></p></div><button id="bookX" class="x" aria-label="Tutup">✕</button></div><div id="bookGrid"></div></div></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
