@@ -16,7 +16,7 @@
 
 <button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
 <div id="topbar">
-  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
   <button id="btnHint" class="chip" title="Ganti kamera (C)"><span class="e">🎥</span></button>
   <button id="btnOv" class="chip" title="Lihat semua (O)"><span class="e">👁</span></button>
   <button id="btnMode" class="chip" title="Ganti mode: berkendara / jalan kaki (K)"><span class="e">🚗</span></button>
@@ -89,7 +89,8 @@
 </div>
 <div id="qz"><div class="wbox"><img id="qzImg" alt=""><h2 id="qzQ"></h2><p id="qzSub"></p><div id="qzOpts"></div></div></div>
 <div id="book"><div class="wbox bookbox"><div class="bhead"><div><h2>📖 Buku Rambu</h2><p id="bookCnt"></p></div><button id="bookX" class="x" aria-label="Tutup">✕</button></div><div id="bookGrid"></div></div></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
